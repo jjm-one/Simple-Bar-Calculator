@@ -118,6 +118,9 @@ class DockerDeploymentTest(unittest.TestCase):
                 staging.write_bytes(original)
                 staging.chmod(0o644)
                 staging.replace(menu)
+                # Docker Desktop (macOS/Windows) bind mounts keep serving the replaced symlink
+                # until the directory is listed in the container; native Linux mounts are unaffected.
+                run('docker', 'compose', 'exec', '-T', 'site', 'ls', '/etc/simple-bar-config')
 
     def test_nginx_config_and_access_from_another_container(self):
         run('docker', 'compose', 'exec', '-T', 'site', 'nginx', '-t', '-c', '/tmp/nginx.conf')

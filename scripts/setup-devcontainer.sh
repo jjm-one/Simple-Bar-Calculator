@@ -3,7 +3,7 @@
 # Copyright (C) 2026 jjm.one
 set -eo pipefail
 
-# The image ships Node.js 24; use the image's nvm only if .nvmrc requires a different version.
+# The image ships Node.js 26; use the image's nvm only if .nvmrc requires a different version.
 # --no-use stops nvm.sh from activating .nvmrc on load, which fails while that version is not installed.
 if [ "$(node --version)" != "v$(cat .nvmrc)" ]; then
   source /usr/local/share/nvm/nvm.sh --no-use

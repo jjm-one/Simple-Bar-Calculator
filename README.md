@@ -49,7 +49,7 @@ Example menus are in [`examples/`](examples/): `cocktail-bar.json` and `bier-bar
 
 ## Development
 
-Requires Node.js 24.21.0 (see `.nvmrc`) and npm 12.2.0 (see `packageManager` in `package.json`).
+Requires Node.js 26.14.0 (see `.nvmrc`) and npm 12.2.3 (see `packageManager` in `package.json`).
 
 ```sh
 npm ci

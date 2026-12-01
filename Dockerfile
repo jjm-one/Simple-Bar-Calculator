@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26.14.0-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
 
 WORKDIR /app
 COPY index.html LICENSE COPYING ./
@@ -8,9 +8,9 @@ COPY public/ public/
 # Menu data is supplied exclusively by a read-only runtime bind mount; .nojekyll is only for GitHub Pages.
 # Read-only modes are set here because COPY preserves them; directories need the execute bit.
 RUN node scripts/build.mjs \
- && rm dist/config.json dist/.nojekyll \
- && find dist -type d -exec chmod 0555 {} + \
- && find dist -type f -exec chmod 0444 {} +
+    && rm dist/config.json dist/.nojekyll \
+    && find dist -type d -exec chmod 0555 {} + \
+    && find dist -type f -exec chmod 0444 {} +
 
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine-slim@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7
 
