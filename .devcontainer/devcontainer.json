@@ -8,9 +8,7 @@
       "moby": false
     }
   },
-  "forwardPorts": [
-    5173
-  ],
+  "forwardPorts": [5173],
   "portsAttributes": {
     "5173": {
       "label": "Simple-Bar-Calculator",
@@ -20,10 +18,7 @@
   "postCreateCommand": "bash scripts/setup-devcontainer.sh",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "EditorConfig.EditorConfig",
-        "esbenp.prettier-vscode"
-      ],
+      "extensions": ["EditorConfig.EditorConfig", "esbenp.prettier-vscode"],
       "settings": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
       }
